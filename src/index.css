@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   SmartPower CairoEnergy — Multi-Theme Semantic Tokens
+   3 Distinct Modes:
+     1. Light (نهاري)  - Crisp daylight canvas, slate ink, amber-gold accent
+     2. Dark (ليلي)    - Deep obsidian night canvas, crisp slate ink, Cairo gold accent
+     3. Sunset (غروب)  - Warm dusk plum canvas, ivory ink, terracotta-coral accent
+   ============================================================ */
+
+:root,
+.theme-light {
+  --bg-canvas: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F1F5F9;
+  --bg-header: rgba(255, 255, 255, 0.92);
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --accent: #B45309;
+  --accent-hover: #92400E;
+  --accent-soft: #FEF3C7;
+  --accent-fg: #FFFFFF;
+  --status-success: #15803D;
+  --status-success-bg: #DCFCE7;
+  --status-warning: #B45309;
+  --status-warning-bg: #FEF3C7;
+  --status-danger: #B91C1C;
+  --status-danger-bg: #FEE2E2;
+  --status-info: #0369A1;
+  --status-info-bg: #E0F2FE;
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.theme-dark {
+  --bg-canvas: #09090B;
+  --bg-surface: #121216;
+  --bg-elevated: #1A1A22;
+  --bg-header: rgba(9, 9, 11, 0.92);
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --border-subtle: #27272A;
+  --border-strong: #3F3F46;
+  --accent: #D4AF37;
+  --accent-hover: #E5C158;
+  --accent-soft: rgba(212, 175, 55, 0.14);
+  --accent-fg: #09090B;
+  --status-success: #4ADE80;
+  --status-success-bg: rgba(74, 222, 128, 0.12);
+  --status-warning: #FBBF24;
+  --status-warning-bg: rgba(251, 191, 36, 0.12);
+  --status-danger: #F87171;
+  --status-danger-bg: rgba(248, 113, 113, 0.12);
+  --status-info: #38BDF8;
+  --status-info-bg: rgba(56, 189, 248, 0.12);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.theme-sunset {
+  --bg-canvas: #160D12;
+  --bg-surface: #22141B;
+  --bg-elevated: #2D1A23;
+  --bg-header: rgba(22, 13, 18, 0.92);
+  --text-primary: #FFF7ED;
+  --text-secondary: #E7D0DA;
+  --text-muted: #B894A4;
+  --border-subtle: #3D2330;
+  --border-strong: #573244;
+  --accent: #F97316;
+  --accent-hover: #FB923C;
+  --accent-soft: rgba(249, 115, 22, 0.16);
+  --accent-fg: #FFFFFF;
+  --status-success: #34D399;
+  --status-success-bg: rgba(52, 211, 153, 0.14);
+  --status-warning: #FBBF24;
+  --status-warning-bg: rgba(251, 191, 36, 0.14);
+  --status-danger: #FB7185;
+  --status-danger-bg: rgba(251, 113, 133, 0.14);
+  --status-info: #F472B6;
+  --status-info-bg: rgba(244, 114, 182, 0.14);
+  --shadow-card: 0 6px 28px rgba(10, 4, 8, 0.45);
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  html[dir='rtl'] {
+    font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 180ms ease, color 180ms ease;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes energy-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-energy-spin {
+  animation: energy-spin 16s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-energy-spin {
+    animation: none;
+  }
+}
