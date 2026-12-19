@@ -1,0 +1,28 @@
+SMART POWER - UPDATED SIMULATION
+
+Changes:
+- Added multiple models/sizes for the six existing appliance categories.
+- Added rated power (W) for each model.
+- Added operating hours per day and days of use per month.
+- Added estimated daily/monthly energy (kWh) and monthly cost.
+- Sends the selected appliance model, power/current, operating hours and days to the existing energy simulation API.
+- Dashboard consumption estimates now use the saved operating schedule and current simulated power.
+- Analysis load visualization now reflects the selected device power instead of fixed appliance-share percentages.
+
+Important:
+- Appliance wattages and the 1.45 EGP/kWh tariff are illustrative estimates. Replace them with verified device-label values and the tariff your project intends to model before presenting the results as measured/official data.
+- The archive intentionally excludes node_modules, the local .env file, and the local smartpower_db.json data file. This avoids bundling machine-specific dependencies, secrets, and local account/chat data. The server recreates its database file when it is first started.
+- Keep a backup of your existing .env file if your project uses API keys or other local settings.
+
+Run on Windows:
+1. Extract the ZIP.
+2. Open the extracted project folder in VS Code.
+3. Open Terminal in that folder.
+4. Run: npm install
+5. Restore your own .env file if required.
+6. Run: npm run dev
+7. Open the local address printed in the terminal.
+
+Validation:
+- TypeScript check passed with: tsc --noEmit
+- A Vite production build could not be run in this environment because the uploaded node_modules contains Windows-only native packages. Reinstalling dependencies on Windows with npm install will install the correct platform packages.
