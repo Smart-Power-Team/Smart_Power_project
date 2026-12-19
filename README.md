@@ -53,7 +53,7 @@ Smart Power هو تطبيق ويب يساعد المستخدمين على فهم
 8. روابط المشروع
 
 * GitHub Repository: [(https://github.com/Smart-Power-Team/Smart_Power_project.git)]
-* Demo URL: [(https://github.com/Smart-Power-Team/Smart_Power_project.git)]
+* Demo URL: [ https://smart-power-team.github.io/Smart_Power_project/]
 
 9. أعضاء الفريق
 
